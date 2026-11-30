@@ -9,7 +9,12 @@ export function normalizePhone(input: string): string {
   }
 
   let digits = input.replace(/\D/g, "");
-  if (digits.length === 10) digits = `91${digits}`;
+  if (digits.length === 10) {
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      throw new Error("Invalid Indian mobile number");
+    }
+    digits = `91${digits}`;
+  }
 
   if (digits.length < 11 || digits.length > 15 || digits.startsWith("0")) {
     throw new Error("Phone number must include a valid country code");
