@@ -135,7 +135,7 @@ router.post("/verify-otp", verifyOtpLimiter, async (req: Request, res: Response)
       return res.status(503).json({ success: false, message: "Authentication is not configured" });
     }
 
-    const token = jwt.sign({ id: user._id.toString() }, jwtSecret, { expiresIn: "30d" });
+    const token = jwt.sign({ id: String(user._id) }, jwtSecret, { expiresIn: "30d" });
     return res.status(200).json({
       success: true,
       token,
